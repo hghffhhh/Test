@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unblocked Game Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background: #222;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .game-list {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .game-button {
+      background: #333;
+      border: 1px solid #555;
+      color: #f5f5f5;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .game-button:hover {
+      background: #444;
+      transform: translateY(-1px);
+    }
+
+    .game-button.active {
+      background: #0078ff;
+      border-color: #0078ff;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      background: #000;
+    }
+
+    #game-frame {
+      border: none;
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+
+    .no-game {
+      margin: auto;
+      text-align: center;
+      color: #888;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #181818;
+      color: #777;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unblocked Game Hub</h1>
+    <div class="game-list">
+      <!-- Add or remove buttons as needed -->
+      <button class="game-button" data-url="SUBWAY_SURFERS_URL_HERE">Subway Surfers</button>
+      <button class="game-button" data-url="BALDIS_BASICS_URL_HERE">Baldi's Basics</button>
+      <button class="game-button" data-url="BLOCK_BLAST_URL_HERE">Block Blast</button>
+
+      <!-- FNAF games (replace URLs with your own) -->
+      <button class="game-button" data-url="FNAF1_URL_HERE">FNAF 1</button>
+      <button class="game-button" data-url="FNAF2_URL_HERE">FNAF 2</button>
+      <button class="game-button" data-url="FNAF3_URL_HERE">FNAF 3</button>
+      <button class="game-button" data-url="FNAF4_URL_HERE">FNAF 4</button>
+      <button class="game-button" data-url="FNAF_SISTER_LOCATION_URL_HERE">FNAF: Sister Location</button>
+      <!-- Add more FNAF titles if you have them -->
+    </div>
+  </header>
+
+  <main>
+    <!-- Iframe where the selected game will load -->
+    <iframe id="game-frame" src=""></iframe>
+    <div id="no-game-message" class="no-game">
+      Select a game above to start playing.
+    </div>
+  </main>
+
+  <footer>
+    Unblocked Game Hub &copy; 2026
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.game-button');
+    const iframe = document.getElementById('game-frame');
+    const noGameMessage = document.getElementById('no-game-message');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const url = button.getAttribute('data-url');
+
+        // Remove active class from all buttons
+        buttons.forEach(b => b.classList.remove('active'));
+
+        // Add active class to clicked button
+        button.classList.add('active');
+
+        // Load game in iframe
+        if (url && url !== '' && url !== 'ABOUT:BLANK') {
+          iframe.src = url;
+          noGameMessage.style.display = 'none';
+        } else {
+          iframe.src = '';
+          noGameMessage.style.display = 'block';
+          noGameMessage.textContent = 'Game URL not set yet.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
